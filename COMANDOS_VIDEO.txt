@@ -1,0 +1,110 @@
+# ====================================================================
+# 🎬 GUIÓN PARA VÍDEO - ACTIVIDAD RA6
+# ====================================================================
+# Copia y pega estos comandos en orden durante la grabación
+# ====================================================================
+
+# ====================================================================
+# PARTE 1: LIMPIAR Y REGENERAR LA BASE DE DATOS
+# ====================================================================
+
+# Comando principal (OBLIGATORIO según la rúbrica)
+php artisan migrate:fresh --seed
+
+
+# ====================================================================
+# PARTE 2: VERIFICAR DATOS GENERADOS EN TERMINAL
+# ====================================================================
+
+# Ver cantidad de usuarios y publicaciones
+php artisan tinker --execute="echo 'Usuarios: ' . \App\Models\User::count() . PHP_EOL; echo 'Publicaciones: ' . \App\Models\Post::count() . PHP_EOL;"
+
+
+# ====================================================================
+# PARTE 3: VER EJEMPLO DE DATOS GENERADOS
+# ====================================================================
+
+# Ver un usuario de ejemplo con todos sus campos
+php artisan tinker --execute="print_r(\App\Models\User::first()->toArray());"
+
+
+# Ver una publicación de ejemplo con su autor
+php artisan tinker --execute="print_r(\App\Models\Post::with('user')->first()->toArray());"
+
+
+# ====================================================================
+# PARTE 4: INICIAR EL SERVIDOR
+# ====================================================================
+
+# Levantar el servidor de desarrollo
+php artisan serve
+
+
+# ====================================================================
+# URLS PARA NAVEGAR EN EL NAVEGADOR
+# ====================================================================
+
+http://localhost:8000
+http://localhost:8000/users
+http://localhost:8000/posts
+
+
+# ====================================================================
+# PUNTOS IMPORTANTES A MOSTRAR EN EL VÍDEO
+# ====================================================================
+
+# ✅ CE 6a - Seeders ejecutándose correctamente
+#    → Mostrar los mensajes del seeder indicando cuántas publicaciones se crean por usuario
+
+# ✅ CE 6b - Factories personalizadas
+#    → Mostrar en código: UserFactory.php y PostFactory.php
+#    → Destacar los campos personalizados
+
+# ✅ CE 6c - Uso de Faker
+#    → Señalar en el código: fake()->name(), fake()->userName(), etc.
+#    → Mostrar la variedad de datos generados en la aplicación web
+
+# ✅ CE 6d - Entorno de testing preparado
+#    → Demostrar que con UN SOLO comando se regenera todo
+#    → Mostrar que los datos son consistentes y realistas
+
+
+# ====================================================================
+# ARCHIVOS IMPORTANTES A MOSTRAR (OPCIONAL)
+# ====================================================================
+
+# Models
+app/Models/User.php
+app/Models/Post.php
+
+# Factories
+database/factories/UserFactory.php
+database/factories/PostFactory.php
+
+# Seeders
+database/seeders/DatabaseSeeder.php
+
+# Migrations
+database/migrations/0001_01_01_000000_create_users_table.php
+database/migrations/0001_01_02_000000_create_posts_table.php
+
+
+# ====================================================================
+# RUTA DE NAVEGACIÓN SUGERIDA EN EL NAVEGADOR
+# ====================================================================
+
+# 1. Ir a http://localhost:8000 (redirige a usuarios)
+# 2. Ver la lista de 5 usuarios con sus tarjetas
+# 3. Click en "Ver Detalles" de un usuario
+# 4. Ver el perfil del usuario con sus publicaciones
+# 5. Click en "Leer más" en una publicación
+# 6. Ver el artículo completo
+# 7. Navegar al menú "Publicaciones"
+# 8. Ver todas las publicaciones paginadas
+# 9. Click en diferentes categorías y autores
+
+
+# ====================================================================
+# FIN DEL GUIÓN
+# ====================================================================
+
